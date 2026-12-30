@@ -799,6 +799,10 @@ sub classify_line {
                 push @$events, { classify => 'jlag-localrep-count' };
             }
             $classified++;
+        # A forest name or state can itself match a journal keyword.
+        } elsif ($text =~ /^Forest \S+ state changed from .+ to .+/) {
+            push @$events, { classify => 'forest-state', op => 'count', };
+            $classified++;
         } elsif (
             $text =~ /^((Closing|Creating) journal|JournalBackup)/
             ||
